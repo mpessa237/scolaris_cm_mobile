@@ -1,14 +1,16 @@
+
 import 'package:flutter/material.dart';
-
+import 'package:flutter_svg/flutter_svg.dart';
+ 
 import '../services/auth_service.dart';
-
+ 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
-
+ 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
-
+ 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
@@ -19,7 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _hidePassword = true;
   bool _isRegistering = false;
   String? _errorMessage;
-
+ 
   @override
   void dispose() {
     _emailController.dispose();
@@ -27,16 +29,16 @@ class _LoginScreenState extends State<LoginScreen> {
     _confirmPasswordController.dispose();
     super.dispose();
   }
-
+ 
   Future<void> _submit() async {
     FocusManager.instance.primaryFocus?.unfocus();
     if (!_formKey.currentState!.validate()) return;
-
+ 
     setState(() {
       _isLoading = true;
       _errorMessage = null;
     });
-
+ 
     try {
       if (_isRegistering) {
         await _authService.signUp(
@@ -56,7 +58,25 @@ class _LoginScreenState extends State<LoginScreen> {
       if (mounted) setState(() => _isLoading = false);
     }
   }
-
+ 
+  // 👇 ajout : connexion / inscription via Google
+  Future<void> _submitWithGoogle() async {
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+ 
+    try {
+      final user = await _authService.signInWithGoogle();
+      if (user == null) return; // annulé par l'utilisateur, pas d'erreur à afficher
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+ 
   void _toggleMode() {
     FocusManager.instance.primaryFocus?.unfocus();
     _formKey.currentState?.reset();
@@ -65,11 +85,11 @@ class _LoginScreenState extends State<LoginScreen> {
       _errorMessage = null;
     });
   }
-
+ 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-
+ 
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -251,6 +271,60 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
                             ),
+ 
+                            const SizedBox(height: 22),
+                            Row(
+                              children: [
+                                const Expanded(
+                                  child: Divider(color: Color(0xFFE1EAE8)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
+                                  child: Text(
+                                    'OU',
+                                    style: TextStyle(
+                                      color: const Color(0xFF70817F),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: 0.8,
+                                    ),
+                                  ),
+                                ),
+                                const Expanded(
+                                  child: Divider(color: Color(0xFFE1EAE8)),
+                                ),
+                              ],
+                            ),
+ 
+                            const SizedBox(height: 18),
+                            SizedBox(
+                              height: 56,
+                              child: OutlinedButton.icon(
+                                onPressed:
+                                    _isLoading ? null : _submitWithGoogle,
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: const Color(0xFF173B3A),
+                                  side: const BorderSide(
+                                    color: Color(0xFFE1EAE8),
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                icon: SvgPicture.asset(
+                                  'assets/images/google_logo.svg',
+                                  height: 20,
+                                  width: 20,
+                                ),
+                                label: const Text(
+                                  'Continuer avec Google',
+                                  style: TextStyle(fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ),
+ 
                             const SizedBox(height: 18),
                             TextButton(
                               onPressed: _isLoading ? null : _toggleMode,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'firebase_options.dart';
+import 'pages/profil.dart';
 import 'screens/login_screen.dart';
 import 'services/auth_service.dart';
 
@@ -71,8 +72,24 @@ class AuthGate extends StatelessWidget {
         }
 
         if (snapshot.hasData) {
-          return const Scaffold(
-            body: Center(child: Text('Bienvenue dans Scolaris Mobile')),
+          return Scaffold(
+            appBar: AppBar(
+              title: const Text('Scolaris Mobile'),
+              actions: [
+                IconButton(
+                  tooltip: 'Mon profil',
+                  icon: const Icon(Icons.person_outline_rounded),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const ProfilePage()),
+                    );
+                  },
+                ),
+              ],
+            ),
+            body: const Center(
+              child: Text('Bienvenue dans Scolaris Mobile'),
+            ),
           );
         }
 

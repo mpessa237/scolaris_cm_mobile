@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "900525533998",
+    "project_id": "scolaris-mobile",
+    "storage_bucket": "scolaris-mobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900525533998:android:bb74cecd0954628a75e8bf",
+        "android_client_info": {
+          "package_name": "com.example.scolaris_cm_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfB6LhAyw6JZ7oMJE5wFwfc_fWKNgkByE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

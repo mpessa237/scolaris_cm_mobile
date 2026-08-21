@@ -85,6 +85,24 @@ class AuthGate extends StatelessWidget {
                     );
                   },
                 ),
+                IconButton(
+                  tooltip: 'Se déconnecter',
+                  icon: const Icon(Icons.logout_rounded),
+                  onPressed: () async {
+                    try {
+                      await authService.signOut();
+                    } catch (error) {
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            'Impossible de se déconnecter : $error',
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                ),
               ],
             ),
             body: const Center(
